@@ -1,0 +1,1248 @@
+/* ==========================================================================
+   Carta de Navidad — Estilos principales
+   Paleta: Verde pino nocturno, pergamino marfil, tinta café, dorado y vino.
+   Mobile-first estricto (360px+), WCAG AA, GPU-friendly y sin layout shifts.
+   ========================================================================== */
+
+:root {
+  --bg-deep: #0b1a16;
+  --bg-pine: #102620;
+  --bg-pine-soft: #16332b;
+
+  --parchment: #faf5eb;
+  --parchment-warm: #f4ead7;
+  --parchment-edge: #e7d8bc;
+
+  --ink: #2b211b;
+  --ink-soft: #56443a;
+  --ink-muted: #6c574b;
+
+  --gold: #e5be73;
+  --gold-soft: rgba(229, 190, 115, 0.35);
+  --gold-on-paper: #725016; /* Contraste >= 6:1 sobre #faf5eb */
+
+  --burgundy: #8f2938;
+  --burgundy-deep: #6b1b27;
+  --burgundy-soft: rgba(143, 41, 56, 0.1);
+
+  --cream-text: #f7f0e4;
+  --cream-muted: #d6ccba;
+
+  --font-display: 'Cormorant Garamond', 'Playfair Display', Georgia, 'Times New Roman', serif;
+  --font-body: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-script: 'Dancing Script', 'Brush Script MT', 'Segoe Script', cursive;
+
+  --radius-card: 18px;
+  --shadow-envelope: 0 24px 60px rgba(4, 11, 9, 0.65), 0 4px 16px rgba(0, 0, 0, 0.35);
+  --shadow-letter: 0 28px 70px rgba(3, 10, 8, 0.68), 0 2px 12px rgba(0, 0, 0, 0.25);
+
+  --ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Reset y base */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-behavior: smooth;
+  overflow-x: clip;
+}
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.65;
+  color: var(--cream-text);
+  background:
+    radial-gradient(circle at 50% 18%, rgba(229, 190, 115, 0.08), transparent 52%),
+    radial-gradient(circle at 18% 82%, rgba(143, 41, 56, 0.12), transparent 46%),
+    linear-gradient(165deg, var(--bg-deep) 0%, var(--bg-pine) 55%, #081411 100%);
+  background-color: var(--bg-deep);
+  overflow-x: clip;
+}
+
+/* Skip link accesible */
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0.75rem;
+  z-index: 100;
+  padding: 0.65rem 1rem;
+  border-radius: 999px;
+  background: var(--gold);
+  color: var(--ink);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.skip-link:focus {
+  left: 0.75rem;
+}
+
+/* Enfoque visible claro (WCAG AA) */
+:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+}
+
+.parchment-card :focus-visible {
+  outline-color: var(--burgundy);
+}
+
+/* ==========================================================================
+   FONDO ATMOSFÉRICO: BOKEH, ESTRELLAS SVG Y CORAZONES FLOTANTES
+   ========================================================================== */
+
+.ambient-bg {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 0;
+}
+
+.bokeh {
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(229, 190, 115, 0.22) 0%, rgba(229, 190, 115, 0.04) 55%, transparent 72%);
+  filter: blur(2px);
+  opacity: 0.65;
+  animation: bokeh-float 18s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+.bokeh--1 {
+  width: 220px;
+  height: 220px;
+  top: 6%;
+  left: -70px;
+}
+
+.bokeh--2 {
+  width: 170px;
+  height: 170px;
+  top: 18%;
+  right: -50px;
+  animation-delay: -5s;
+}
+
+.bokeh--3 {
+  width: 260px;
+  height: 260px;
+  bottom: 8%;
+  left: 10%;
+  opacity: 0.4;
+  animation-delay: -9s;
+}
+
+.bokeh--4 {
+  width: 150px;
+  height: 150px;
+  bottom: 20%;
+  right: 6%;
+  animation-delay: -13s;
+}
+
+.bokeh--5 {
+  width: 110px;
+  height: 110px;
+  top: 48%;
+  left: 50%;
+  opacity: 0.32;
+  animation-delay: -3s;
+}
+
+@keyframes bokeh-float {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  100% {
+    transform: translate3d(14px, -18px, 0) scale(1.06);
+  }
+}
+
+.night-stars-layer,
+.floating-hearts-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.svg-twinkle-stars {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.sky-star {
+  opacity: 0.35;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: sky-twinkle var(--twinkle-duration, 3s) ease-in-out var(--twinkle-delay, 0s) infinite alternate;
+  will-change: opacity, transform;
+}
+
+@keyframes sky-twinkle {
+  0% {
+    opacity: 0.22;
+    transform: scale(0.85);
+  }
+  100% {
+    opacity: 0.92;
+    transform: scale(1.16);
+  }
+}
+
+.floating-heart-item {
+  position: absolute;
+  opacity: 0.42;
+  animation: heart-drift var(--float-duration, 9s) ease-in-out var(--float-delay, 0s) infinite alternate;
+  will-change: transform, opacity;
+}
+
+@keyframes heart-drift {
+  0% {
+    transform: translate3d(0, 0, 0) rotate(-6deg) scale(0.95);
+    opacity: 0.34;
+  }
+  100% {
+    transform: translate3d(0, -14px, 0) rotate(6deg) scale(1.06);
+    opacity: 0.62;
+  }
+}
+
+/* Guirnalda superior de luces navideñas */
+.garland-banner {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: auto;
+  pointer-events: none;
+  z-index: 4;
+  overflow: visible;
+}
+
+.svg-fairy-garland {
+  width: 100%;
+  height: auto;
+  display: block;
+  overflow: visible;
+}
+
+.garland-bulb {
+  animation: bulb-twinkle var(--twinkle-duration, 2.6s) ease-in-out var(--twinkle-delay, 0s) infinite alternate;
+  will-change: opacity;
+}
+
+/* Lienzo de nieve */
+.snow-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Barra superior discreta de controles (táctil >= 44px) */
+.top-controls {
+  position: relative;
+  z-index: 10;
+  width: 100%;
+  max-width: 1200px;
+  min-height: 64px;
+  margin: 0 auto;
+  padding: 3.7rem 0.9rem 0.35rem;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.control-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.42rem;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0.5rem 0.95rem;
+  border-radius: 999px;
+  border: 1px solid rgba(229, 190, 115, 0.34);
+  background: rgba(11, 26, 22, 0.72);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  color: var(--cream-text);
+  font-family: var(--font-body);
+  font-size: 0.84rem;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  cursor: pointer;
+  transition: border-color 200ms ease, background-color 200ms ease, transform 200ms ease;
+}
+
+.control-pill:hover {
+  border-color: var(--gold);
+  background: rgba(22, 51, 43, 0.9);
+}
+
+.control-pill:active {
+  transform: scale(0.97);
+}
+
+.control-pill[aria-pressed='true'] {
+  border-color: rgba(229, 190, 115, 0.7);
+  color: var(--gold);
+}
+
+.control-icon {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+}
+
+/* Escenario principal (base mobile-first 360px–430px) */
+.stage {
+  position: relative;
+  z-index: 2;
+  flex: 1;
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0.5rem 0.95rem 2.25rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+/* ==========================================================================
+   ANIMACIONES DEL ÁRBOL DE NAVIDAD SVG (GPU-FRIENDLY)
+   ========================================================================== */
+
+.stage-tree {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  pointer-events: none;
+}
+
+.svg-christmas-tree {
+  width: 100%;
+  height: auto;
+  display: block;
+  filter: drop-shadow(0 16px 26px rgba(3, 10, 8, 0.45));
+}
+
+.tree-sway-group {
+  transform-origin: 130px 260px;
+  animation: tree-sway 6.5s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+@keyframes tree-sway {
+  0% {
+    transform: rotate(-0.65deg);
+  }
+  100% {
+    transform: rotate(0.65deg);
+  }
+}
+
+.tree-star-halo {
+  transform-origin: 130px 30px;
+  animation: star-halo 2.6s ease-in-out infinite alternate;
+  will-change: transform, opacity;
+}
+
+@keyframes star-halo {
+  0% {
+    opacity: 0.55;
+    transform: scale(0.9);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1.18);
+  }
+}
+
+.tree-bulb {
+  animation: bulb-twinkle var(--twinkle-duration, 2.5s) ease-in-out var(--twinkle-delay, 0s) infinite alternate;
+  will-change: opacity;
+}
+
+@keyframes bulb-twinkle {
+  0% {
+    opacity: 0.35;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+.tree-bauble {
+  animation: bauble-gleam 3.4s ease-in-out var(--gleam-delay, 0s) infinite alternate;
+  will-change: opacity;
+}
+
+@keyframes bauble-gleam {
+  0% {
+    opacity: 0.85;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+/* ==========================================================================
+   FASE 1: SOBRE CERRADO + ÁRBOL NAVIDEÑO
+   ========================================================================== */
+
+.envelope-stage {
+  width: 100%;
+  max-width: 940px;
+  transition: opacity 420ms var(--ease-out-expo), transform 420ms var(--ease-out-expo);
+}
+
+.envelope-stage.is-leaving {
+  opacity: 0;
+  transform: translateY(-10px) scale(0.98);
+}
+
+.envelope-scene {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.stage-tree--envelope {
+  width: 148px;
+}
+
+.envelope-column {
+  width: 100%;
+  max-width: 420px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.envelope-intro {
+  margin-bottom: 1.15rem;
+}
+
+.eyebrow {
+  margin: 0 0 0.3rem;
+  font-size: 0.8rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+.stage-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 6.4vw, 2.75rem);
+  font-weight: 600;
+  line-height: 1.14;
+  color: var(--cream-text);
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.45);
+}
+
+/* Botón-sobre interactivo (área táctil amplia >= 44px) */
+.envelope-card {
+  position: relative;
+  width: 100%;
+  max-width: 390px;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.envelope-glow {
+  position: absolute;
+  inset: 12% 8% 22%;
+  border-radius: 28px;
+  background: radial-gradient(circle, rgba(229, 190, 115, 0.24), transparent 70%);
+  filter: blur(18px);
+  pointer-events: none;
+  transition: opacity 300ms ease, transform 300ms ease;
+}
+
+.envelope-card:hover .envelope-glow,
+.envelope-card:focus-visible .envelope-glow {
+  opacity: 1;
+  transform: scale(1.06);
+}
+
+.envelope-body {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1.48 / 1;
+  border-radius: 14px;
+  background:
+    radial-gradient(circle at 50% 25%, rgba(255, 255, 255, 0.55), transparent 70%),
+    repeating-linear-gradient(
+      45deg,
+      rgba(114, 80, 22, 0.02) 0px,
+      rgba(114, 80, 22, 0.02) 2px,
+      transparent 2px,
+      transparent 6px
+    ),
+    linear-gradient(155deg, #f8f1e4 0%, #ede0c9 100%);
+  border: 1px solid rgba(229, 190, 115, 0.55);
+  box-shadow: var(--shadow-envelope);
+  overflow: hidden;
+  perspective: 900px;
+  transition: transform 320ms var(--ease-out-expo), box-shadow 320ms var(--ease-out-expo);
+}
+
+.envelope-card:hover .envelope-body {
+  transform: translateY(-4px);
+}
+
+.envelope-card:active .envelope-body {
+  transform: translateY(-1px) scale(0.99);
+}
+
+/* Acebo en las esquinas superiores del sobre */
+.envelope-holly {
+  position: absolute;
+  top: 6px;
+  z-index: 3;
+  pointer-events: none;
+  opacity: 0.92;
+}
+
+.envelope-holly--tl {
+  left: 6px;
+}
+
+.envelope-holly--tr {
+  right: 6px;
+  transform: scaleX(-1);
+}
+
+/* Pliegues laterales e inferior del sobre */
+.envelope-pocket {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.envelope-pocket::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(160deg, rgba(114, 80, 22, 0.08), transparent 48%);
+  clip-path: polygon(0 0, 50% 54%, 0 100%);
+}
+
+.envelope-pocket::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(200deg, rgba(114, 80, 22, 0.08), transparent 48%);
+  clip-path: polygon(100% 0, 50% 54%, 100% 100%);
+}
+
+/* Solapa superior del sobre */
+.envelope-flap {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 60%;
+  background: linear-gradient(180deg, #fcf7ee 0%, #efe2ca 100%);
+  clip-path: polygon(0 0, 100% 0, 50% 96%);
+  border-top: 1px solid rgba(229, 190, 115, 0.65);
+  filter: drop-shadow(0 6px 10px rgba(43, 33, 27, 0.14));
+  transform-origin: top center;
+  transition: transform 680ms var(--ease-out-expo);
+  z-index: 2;
+}
+
+.envelope-card.is-opening .envelope-flap {
+  transform: rotateX(165deg);
+}
+
+/* Nombre del destinatario en el sobre */
+.envelope-address {
+  position: relative;
+  z-index: 1;
+  height: 100%;
+  padding: 40% 1.15rem 1.05rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 0.12rem;
+}
+
+.envelope-to-label {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--gold-on-paper);
+}
+
+.envelope-to-name {
+  font-family: var(--font-script);
+  font-size: clamp(1.55rem, 5vw, 1.95rem);
+  font-weight: 700;
+  line-height: 1.15;
+  color: var(--ink);
+}
+
+/* Sello de lacre */
+.wax-seal {
+  position: absolute;
+  top: 52%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 3;
+  width: 66px;
+  height: 66px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(circle at 32% 28%, #b84253 0%, var(--burgundy) 52%, var(--burgundy-deep) 100%);
+  box-shadow:
+    0 8px 18px rgba(43, 18, 22, 0.45),
+    inset 0 2px 4px rgba(255, 214, 219, 0.35),
+    inset 0 -4px 8px rgba(52, 10, 17, 0.6);
+  border: 2px solid rgba(229, 190, 115, 0.75);
+  transition: transform 420ms var(--ease-out-expo), opacity 360ms ease;
+}
+
+.envelope-card:hover .wax-seal {
+  transform: translate(-50%, -50%) scale(1.06);
+}
+
+.envelope-card.is-opening .wax-seal {
+  transform: translate(-50%, -65%) scale(0.86);
+  opacity: 0;
+}
+
+.wax-seal-ring {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  border: 1px dashed rgba(229, 190, 115, 0.65);
+  display: grid;
+  place-items: center;
+}
+
+.wax-seal-initials {
+  font-family: var(--font-display);
+  font-size: 1.18rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--gold);
+  text-shadow: 0 1px 2px rgba(42, 8, 14, 0.65);
+}
+
+.envelope-cta {
+  margin-top: 1.1rem;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.55rem 1.1rem;
+  border-radius: 999px;
+  border: 1px solid rgba(229, 190, 115, 0.38);
+  background: rgba(11, 26, 22, 0.62);
+  color: var(--cream-text);
+  font-size: 0.9rem;
+  font-weight: 500;
+  transition: border-color 220ms ease, background-color 220ms ease;
+}
+
+.envelope-cta-heart {
+  display: inline-flex;
+  align-items: center;
+}
+
+.envelope-card:hover .envelope-cta,
+.envelope-card:focus-visible .envelope-cta {
+  border-color: var(--gold);
+  background: rgba(22, 51, 43, 0.88);
+}
+
+/* ==========================================================================
+   FASE 2: CARTA EN PAPEL PERGAMINO + ÁRBOL DE NAVIDAD
+   ========================================================================== */
+
+.letter-stage {
+  width: 100%;
+  max-width: 1080px;
+  outline: none;
+}
+
+.letter-layout {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.15rem;
+}
+
+.letter-tree-aside {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.stage-tree--letter {
+  width: 142px;
+}
+
+.tree-aside-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.3rem 0.8rem;
+  border-radius: 999px;
+  border: 1px solid rgba(229, 190, 115, 0.32);
+  background: rgba(11, 26, 22, 0.6);
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  color: var(--gold);
+}
+
+.letter-stage.is-entering .parchment-card {
+  animation: letter-unfold 700ms var(--ease-out-expo) both;
+}
+
+@keyframes letter-unfold {
+  0% {
+    opacity: 0;
+    transform: translateY(20px) scale(0.97);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.parchment-card {
+  position: relative;
+  width: 100%;
+  max-width: 680px;
+  border-radius: var(--radius-card);
+  padding: clamp(1.85rem, 4.8vw, 3.25rem) clamp(1.25rem, 4.8vw, 3rem);
+  color: var(--ink);
+  /* Textura ligera de papel pergamino en CSS puro */
+  background:
+    radial-gradient(circle at 12% 10%, rgba(255, 255, 255, 0.65), transparent 45%),
+    radial-gradient(circle at 88% 92%, rgba(215, 192, 152, 0.32), transparent 50%),
+    repeating-linear-gradient(
+      0deg,
+      rgba(114, 80, 22, 0.018) 0px,
+      rgba(114, 80, 22, 0.018) 1px,
+      transparent 1px,
+      transparent 4px
+    ),
+    linear-gradient(175deg, var(--parchment) 0%, var(--parchment-warm) 100%);
+  border: 1px solid rgba(229, 190, 115, 0.55);
+  box-shadow: var(--shadow-letter);
+}
+
+/* Marco interno sutil */
+.parchment-card::before {
+  content: '';
+  position: absolute;
+  inset: 10px;
+  border-radius: calc(var(--radius-card) - 6px);
+  border: 1px solid rgba(114, 80, 22, 0.16);
+  pointer-events: none;
+}
+
+/* Esquinas con acebo y ornamentos inferiores */
+.corner-holly {
+  position: absolute;
+  top: 12px;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.corner-holly--tl {
+  left: 12px;
+}
+
+.corner-holly--tr {
+  right: 12px;
+  transform: scaleX(-1);
+}
+
+.corner-ornament {
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  border-color: rgba(143, 41, 56, 0.45);
+  border-style: solid;
+  pointer-events: none;
+}
+
+.corner-ornament--bl {
+  bottom: 16px;
+  left: 16px;
+  border-width: 0 0 2px 2px;
+  border-bottom-left-radius: 4px;
+}
+
+.corner-ornament--br {
+  bottom: 16px;
+  right: 16px;
+  border-width: 0 2px 2px 0;
+  border-bottom-right-radius: 4px;
+}
+
+/* Encabezado de la carta */
+.letter-header {
+  position: relative;
+  text-align: center;
+  margin-bottom: 1.55rem;
+}
+
+.letter-date {
+  margin: 0 0 0.45rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--gold-on-paper);
+}
+
+.svg-divider-wrap {
+  width: min(230px, 72%);
+  margin: 0 auto 0.9rem;
+}
+
+.svg-divider-wrap--compact {
+  margin: 1.45rem auto 0.25rem;
+}
+
+.svg-divider {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.letter-greeting {
+  margin: 0;
+  font-family: var(--font-script);
+  font-size: clamp(2rem, 6vw, 2.7rem);
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--burgundy);
+}
+
+/* Párrafos */
+.letter-body {
+  position: relative;
+}
+
+.letter-body p {
+  margin: 0 0 1.2rem;
+  font-size: clamp(0.98rem, 2.4vw, 1.06rem);
+  line-height: 1.8;
+  color: var(--ink);
+}
+
+.letter-body p:first-child::first-letter {
+  font-family: var(--font-display);
+  font-size: 2.65rem;
+  font-weight: 700;
+  line-height: 0.85;
+  float: left;
+  padding-right: 0.42rem;
+  padding-top: 0.18rem;
+  color: var(--burgundy);
+}
+
+/* Tarjetas de agradecimiento */
+.gratitude-section {
+  margin: 1.4rem 0 1.85rem;
+  padding-top: 1.15rem;
+}
+
+.gratitude-heading {
+  margin: 0 0 1rem;
+  font-family: var(--font-display);
+  font-size: clamp(1.32rem, 4vw, 1.6rem);
+  font-weight: 700;
+  text-align: center;
+  color: var(--ink);
+}
+
+.gratitude-grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.85rem;
+}
+
+.gratitude-card {
+  position: relative;
+  padding: 0.95rem 1.05rem;
+  border-radius: 12px;
+  background: rgba(255, 252, 245, 0.72);
+  border: 1px solid rgba(114, 80, 22, 0.18);
+  box-shadow: 0 2px 8px rgba(43, 33, 27, 0.04);
+  transition: transform 220ms var(--ease-out-expo), border-color 220ms ease;
+}
+
+.gratitude-card:hover {
+  transform: translateY(-2px);
+  border-color: rgba(143, 41, 56, 0.38);
+}
+
+.gratitude-card-kicker {
+  display: inline-block;
+  margin-bottom: 0.2rem;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--burgundy);
+}
+
+.gratitude-card-title {
+  margin: 0 0 0.25rem;
+  font-family: var(--font-display);
+  font-size: 1.16rem;
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--ink);
+}
+
+.gratitude-card-text {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.55;
+  color: var(--ink-soft);
+}
+
+/* Despedida y firma */
+.letter-closing {
+  margin: 1.5rem 0 1.75rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid rgba(114, 80, 22, 0.18);
+  text-align: center;
+}
+
+.closing-wish {
+  margin: 0 0 0.85rem;
+  font-family: var(--font-display);
+  font-size: clamp(1.22rem, 3.6vw, 1.45rem);
+  font-style: italic;
+  font-weight: 600;
+  line-height: 1.45;
+  color: var(--ink);
+}
+
+.closing-signature-row {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  flex-wrap: wrap;
+}
+
+.closing-heart {
+  display: inline-flex;
+  align-items: center;
+}
+
+.closing-signature {
+  margin: 0;
+  font-family: var(--font-script);
+  font-size: clamp(1.85rem, 5vw, 2.3rem);
+  font-weight: 700;
+  color: var(--burgundy);
+}
+
+/* Botón sorpresa y panel (controles táctiles >= 44px) */
+.letter-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.9rem;
+}
+
+.btn-surprise {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  min-height: 48px;
+  padding: 0.78rem 1.65rem;
+  border-radius: 999px;
+  border: 1px solid rgba(229, 190, 115, 0.65);
+  background: linear-gradient(135deg, var(--burgundy) 0%, var(--burgundy-deep) 100%);
+  color: var(--parchment);
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 8px 20px rgba(107, 27, 39, 0.25);
+  transition: transform 220ms var(--ease-out-expo), box-shadow 220ms ease, filter 220ms ease;
+}
+
+.btn-surprise:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 24px rgba(107, 27, 39, 0.32);
+  filter: brightness(1.06);
+}
+
+.btn-surprise:active {
+  transform: translateY(0) scale(0.98);
+}
+
+.btn-icon {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+}
+
+.surprise-panel {
+  width: 100%;
+  padding: 1.25rem 1.35rem;
+  border-radius: 14px;
+  background: linear-gradient(145deg, rgba(143, 41, 56, 0.08), rgba(229, 190, 115, 0.16));
+  border: 1px solid rgba(143, 41, 56, 0.28);
+  text-align: center;
+  animation: surprise-reveal 480ms var(--ease-out-expo) both;
+}
+
+@keyframes surprise-reveal {
+  0% {
+    opacity: 0;
+    transform: translateY(8px) scale(0.98);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.surprise-badge {
+  margin: 0 0 0.35rem;
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--burgundy);
+}
+
+.surprise-message {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.15rem, 3.2vw, 1.32rem);
+  font-weight: 600;
+  line-height: 1.55;
+  color: var(--ink);
+}
+
+.btn-reclose {
+  min-height: 44px;
+  padding: 0.55rem 1.15rem;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ink-muted);
+  font-family: var(--font-body);
+  font-size: 0.86rem;
+  font-weight: 500;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+  transition: color 180ms ease, background-color 180ms ease;
+}
+
+.btn-reclose:hover {
+  color: var(--burgundy);
+  background: var(--burgundy-soft);
+}
+
+/* Pie de página discreto */
+.site-footer {
+  position: relative;
+  z-index: 2;
+  padding: 0.75rem 1rem 1.4rem;
+  text-align: center;
+  font-size: 0.8rem;
+  color: var(--cream-muted);
+  opacity: 0.85;
+}
+
+.site-footer p {
+  margin: 0;
+}
+
+/* Utilidad para [hidden] */
+[hidden] {
+  display: none !important;
+}
+
+/* ==========================================================================
+   BREAKPOINTS RESPONSIVOS (MOBILE-FIRST: 768px, 1024px, 1400px)
+   ========================================================================== */
+
+/* Tablet (>= 768px) */
+@media (min-width: 768px) {
+  .top-controls {
+    padding: 4.1rem 1.5rem 0.45rem;
+  }
+
+  .stage {
+    padding: 0.75rem 1.5rem 2.75rem;
+  }
+
+  .stage-tree--envelope {
+    width: 185px;
+  }
+
+  .stage-tree--letter {
+    width: 175px;
+  }
+
+  .gratitude-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Laptop / Desktop (>= 1024px): composición equilibrada lado a lado */
+@media (min-width: 1024px) {
+  .envelope-scene {
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    gap: 3rem;
+  }
+
+  .stage-tree--envelope {
+    width: 265px;
+    flex-shrink: 0;
+  }
+
+  .envelope-column {
+    max-width: 430px;
+  }
+
+  .letter-layout {
+    display: grid;
+    grid-template-columns: 260px minmax(0, 680px);
+    justify-content: center;
+    align-items: start;
+    gap: 2.25rem;
+  }
+
+  .letter-tree-aside {
+    position: sticky;
+    top: 4.5rem;
+    padding-top: 1.25rem;
+  }
+
+  .stage-tree--letter {
+    width: 245px;
+  }
+}
+
+/* Pantallas grandes (>= 1400px) */
+@media (min-width: 1400px) {
+  .top-controls {
+    max-width: 1320px;
+    padding-top: 4.4rem;
+  }
+
+  .stage {
+    max-width: 1320px;
+  }
+
+  .envelope-scene {
+    gap: 4.25rem;
+  }
+
+  .stage-tree--envelope {
+    width: 300px;
+  }
+
+  .letter-stage {
+    max-width: 1160px;
+  }
+
+  .letter-layout {
+    grid-template-columns: 295px minmax(0, 700px);
+    gap: 3rem;
+  }
+
+  .stage-tree--letter {
+    width: 280px;
+  }
+
+  .parchment-card {
+    max-width: 700px;
+  }
+}
+
+/* ==========================================================================
+   RESPETO ESTRICTO A PREFERS-REDUCED-MOTION
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .bokeh,
+  .sky-star,
+  .floating-heart-item,
+  .garland-bulb,
+  .tree-sway-group,
+  .tree-star-halo,
+  .tree-bulb,
+  .tree-bauble,
+  .letter-stage.is-entering .parchment-card,
+  .surprise-panel {
+    animation: none !important;
+  }
+
+  .envelope-stage,
+  .envelope-glow,
+  .envelope-body,
+  .envelope-flap,
+  .wax-seal,
+  .control-pill,
+  .gratitude-card,
+  .btn-surprise,
+  .btn-reclose {
+    transition: none !important;
+  }
+}

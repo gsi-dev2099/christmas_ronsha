@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Feliz Navidad, Sharon — Una carta para ti</title>
+  <meta name="description" content="Una pequeña carta navideña escrita desde el corazón para Sharon, para agradecerle todo lo vivido juntos y desearle una Feliz Navidad.">
+  <meta name="theme-color" content="#0b1a16">
+
+  <!-- Open Graph para compartir por WhatsApp / redes -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_ES">
+  <meta property="og:title" content="Sharon, tienes una carta de Navidad">
+  <meta property="og:description" content="Abre el sobre para leer un mensaje especial hecho con todo mi amor.">
+
+  <!-- Favicon inline SVG (sin archivos externos) -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230b1a16'/%3E%3Cpath d='M32 10l4.6 13.6L50 28l-13.4 4.4L32 46l-4.6-13.6L14 28l13.4-4.4z' fill='%23e5be73'/%3E%3C/svg%3E">
+
+  <!-- Google Fonts con fallbacks elegantes del sistema -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Dancing+Script:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="styles.css">
+  <script src="decorations.js" defer></script>
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Ir directamente al contenido</a>
+
+  <!-- Fondo atmosférico nocturno con bokeh dorado, estrellas SVG y corazones -->
+  <div class="ambient-bg" aria-hidden="true">
+    <span class="bokeh bokeh--1"></span>
+    <span class="bokeh bokeh--2"></span>
+    <span class="bokeh bokeh--3"></span>
+    <span class="bokeh bokeh--4"></span>
+    <span class="bokeh bokeh--5"></span>
+    <div class="night-stars-layer" data-svg="twinkle-stars"></div>
+    <div class="floating-hearts-layer" data-svg="floating-hearts"></div>
+  </div>
+
+  <!-- Guirnalda superior de luces navideñas -->
+  <div class="garland-banner" data-svg="fairy-garland" aria-hidden="true"></div>
+
+  <!-- Lienzo ligero para nieve suave y estrellitas doradas -->
+  <canvas id="snow-canvas" class="snow-canvas" aria-hidden="true"></canvas>
+
+  <!-- Barra superior discreta de controles -->
+  <header class="top-controls" aria-label="Controles de ambiente">
+    <button
+      type="button"
+      id="snow-toggle"
+      class="control-pill"
+      aria-pressed="true"
+      aria-label="Pausar efecto de nieve"
+      title="Pausar o activar la nieve"
+    >
+      <svg class="control-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M12 2v20M2 12h20M4.93 4.93l14.14 14.14M19.07 4.93L4.93 19.07"/>
+      </svg>
+      <span class="control-label">Nieve</span>
+    </button>
+
+    <button
+      type="button"
+      id="music-toggle"
+      class="control-pill"
+      aria-pressed="false"
+      aria-label="Activar música navideña suave"
+      title="Música suave de caja de música"
+    >
+      <svg class="control-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M9 18V5l12-2v13"/>
+        <circle cx="6" cy="18" r="3"/>
+        <circle cx="18" cy="16" r="3"/>
+      </svg>
+      <span class="control-label" id="music-status-text">Música</span>
+    </button>
+  </header>
+
+  <main id="main-content" class="stage">
+    <!-- FASE 1: SOBRE CERRADO CON SELLO DE LACRE Y ÁRBOL NAVIDEÑO -->
+    <section id="envelope-stage" class="envelope-stage" aria-labelledby="envelope-heading">
+      <div class="envelope-scene">
+        <div class="stage-tree stage-tree--envelope" data-svg="christmas-tree" aria-hidden="true"></div>
+
+        <div class="envelope-column">
+          <div class="envelope-intro">
+            <p class="eyebrow" id="envelope-date-preview"></p>
+            <h1 id="envelope-heading" class="stage-title">Tienes una carta esperando</h1>
+          </div>
+
+          <button
+            type="button"
+            id="open-envelope-btn"
+            class="envelope-card"
+            aria-expanded="false"
+            aria-controls="letter-stage"
+          >
+            <span class="envelope-glow" aria-hidden="true"></span>
+
+            <span class="envelope-body" aria-hidden="true">
+              <span class="envelope-pocket"></span>
+              <span class="envelope-flap"></span>
+              <span class="envelope-holly envelope-holly--tl" data-svg="holly-sprig" data-size="38"></span>
+              <span class="envelope-holly envelope-holly--tr" data-svg="holly-sprig" data-size="38"></span>
+
+              <span class="envelope-address">
+                <span class="envelope-to-label">Para</span>
+                <span class="envelope-to-name" id="envelope-recipient"></span>
+              </span>
+
+              <!-- Sello de lacre vino/dorado -->
+              <span class="wax-seal">
+                <span class="wax-seal-ring">
+                  <span class="wax-seal-initials" id="wax-initials"></span>
+                </span>
+              </span>
+            </span>
+
+            <span class="envelope-cta">
+              <span class="envelope-cta-heart" data-svg="heart-ornament" data-variant="gold" data-size="16" aria-hidden="true"></span>
+              <span class="envelope-cta-text">Toca el sello para abrir tu carta</span>
+            </span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- FASE 2: CARTA DESPLEGADA EN PERGAMINO + ÁRBOL NAVIDEÑO -->
+    <article
+      id="letter-stage"
+      class="letter-stage"
+      aria-labelledby="letter-greeting"
+      tabindex="-1"
+      hidden
+    >
+      <div class="letter-layout">
+        <aside class="letter-tree-aside" aria-hidden="true">
+          <div class="stage-tree stage-tree--letter" data-svg="christmas-tree"></div>
+          <div class="tree-aside-badge">
+            <span data-svg="heart-ornament" data-variant="gold" data-size="16"></span>
+            <span>Feliz Navidad</span>
+            <span data-svg="heart-ornament" data-variant="gold" data-size="16"></span>
+          </div>
+        </aside>
+
+        <div class="parchment-card">
+          <!-- Acebo decorativo en las esquinas -->
+          <span class="corner-holly corner-holly--tl" data-svg="holly-sprig" data-size="44" aria-hidden="true"></span>
+          <span class="corner-holly corner-holly--tr" data-svg="holly-sprig" data-size="44" aria-hidden="true"></span>
+          <span class="corner-ornament corner-ornament--bl" aria-hidden="true"></span>
+          <span class="corner-ornament corner-ornament--br" aria-hidden="true"></span>
+
+          <header class="letter-header">
+            <p class="letter-date" id="letter-date"></p>
+            <div class="svg-divider-wrap" data-svg="divider" data-variant="star-heart" aria-hidden="true"></div>
+            <h2 id="letter-greeting" class="letter-greeting"></h2>
+          </header>
+
+          <section class="letter-body" id="letter-paragraphs" aria-label="Cuerpo de la carta"></section>
+
+          <div class="svg-divider-wrap svg-divider-wrap--compact" data-svg="divider" data-variant="heart" aria-hidden="true"></div>
+
+          <section class="gratitude-section" aria-labelledby="gratitude-heading">
+            <h3 id="gratitude-heading" class="gratitude-heading">
+              Pequeños motivos por los que te doy gracias
+            </h3>
+            <ul class="gratitude-grid" id="gratitude-list"></ul>
+          </section>
+
+          <section class="letter-closing" aria-label="Despedida y firma">
+            <p class="closing-wish" id="letter-wish"></p>
+            <div class="closing-signature-row">
+              <span class="closing-heart" data-svg="heart-ornament" data-variant="burgundy" data-size="20" aria-hidden="true"></span>
+              <p class="closing-signature" id="letter-signature"></p>
+              <span class="closing-heart" data-svg="heart-ornament" data-variant="burgundy" data-size="20" aria-hidden="true"></span>
+            </div>
+          </section>
+
+          <div class="letter-actions">
+            <button
+              type="button"
+              id="surprise-btn"
+              class="btn-surprise"
+              aria-expanded="false"
+              aria-controls="surprise-panel"
+            >
+              <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 21s-7-4.35-9.33-8.36C.8 9.47 2.57 5.5 6.3 5.08c2.1-.24 4.13.78 5.7 2.57 1.57-1.79 3.6-2.81 5.7-2.57 3.73.42 5.5 4.39 3.63 7.56C19 16.65 12 21 12 21z"/>
+              </svg>
+              <span id="surprise-btn-label"></span>
+            </button>
+
+            <div
+              id="surprise-panel"
+              class="surprise-panel"
+              aria-live="polite"
+              hidden
+            >
+              <p class="surprise-badge">Con todo mi corazón</p>
+              <p class="surprise-message" id="surprise-message"></p>
+            </div>
+
+            <button
+              type="button"
+              id="close-envelope-btn"
+              class="btn-reclose"
+            >
+              Volver a guardar la carta en el sobre
+            </button>
+          </div>
+        </div>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <p id="footer-note">Hecho con cariño para esta Navidad</p>
+  </footer>
+</body>
+</html>
